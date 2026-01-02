@@ -1,0 +1,114 @@
+<section class="page-header py-5 bg-light">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h1 class="section-title text-uppercase">Checkout</h1>
+        <nav aria-label="breadcrumb" class="d-flex justify-content-center">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/" class="item-anchor">Home</a></li>
+            <li class="breadcrumb-item"><a routerLink="/cart" class="item-anchor">Cart</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="checkout-content py-5">
+  <div class="container">
+    <form (ngSubmit)="onSubmit()" #formRef="ngForm">
+      <div class="row">
+        <div class="col-md-8">
+          <h3 class="text-uppercase mb-4">Shipping Information</h3>
+          
+          <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+              <label for="name" class="form-label text-uppercase">Full Name *</label>
+              <input type="text" class="form-control" id="name" name="name" 
+                     [(ngModel)]="checkoutForm.name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label text-uppercase">Email Address *</label>
+              <input type="email" class="form-control" id="email" name="email" 
+                     [(ngModel)]="checkoutForm.email" required>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label text-uppercase">Phone Number *</label>
+              <input type="tel" class="form-control" id="phone" name="phone" 
+                     [(ngModel)]="checkoutForm.phone" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="city" class="form-label text-uppercase">City *</label>
+              <input type="text" class="form-control" id="city" name="city" 
+                     [(ngModel)]="checkoutForm.city" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="address" class="form-label text-uppercase">Street Address *</label>
+            <input type="text" class="form-control" id="address" name="address" 
+                   [(ngModel)]="checkoutForm.address" required>
+          </div>
+
+          <div class="mb-4">
+            <label for="zipCode" class="form-label text-uppercase">ZIP Code *</label>
+            <input type="text" class="form-control" id="zipCode" name="zipCode" 
+                   [(ngModel)]="checkoutForm.zipCode" required>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="order-summary bg-light p-4">
+            <h4 class="text-uppercase mb-4">Order Summary</h4>
+            
+            <div class="order-items mb-3">
+              <div class="order-item d-flex justify-content-between mb-2" *ngFor="let item of cartItems">
+                <div>
+                  <span class="fw-bold">{{ item.name }}</span>
+                  <span class="text-secondary"> x{{ item.quantity }}</span>
+                </div>
+                <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+              </div>
+            </div>
+
+            <div class="border-top pt-3 mb-3">
+              <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal:</span>
+                <span>${{ subtotal.toFixed(2) }}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Tax (10%):</span>
+                <span>${{ tax.toFixed(2) }}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Shipping:</span>
+                <span class="text-success">Free</span>
+              </div>
+            </div>
+
+            <div class="border-top pt-3 mb-4">
+              <div class="d-flex justify-content-between">
+                <strong class="fs-5">Total:</strong>
+                <strong class="fs-4">${{ total.toFixed(2) }}</strong>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-lg w-100 text-uppercase" 
+                    [disabled]="!formRef.valid || cartItems.length === 0">
+              Place Order
+            </button>
+
+            <a routerLink="/cart" class="btn btn-outline-dark w-100 text-uppercase mt-2">
+              Back to Cart
+            </a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+

@@ -1,0 +1,200 @@
+/* Swiper Styles */
+.swiper {
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: 50px;
+  overflow: hidden;
+}
+
+.swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+}
+
+.swiper-slide {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: auto;
+}
+
+/* Banner Images */
+.banner-item .image-holder {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+
+.banner-item .image-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Product Card Images */
+.product-item .image-holder {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  background: #f8f9fa;
+}
+
+.product-item .image-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.product-item:hover .image-holder img {
+  transform: scale(1.1);
+}
+
+/* Category Images */
+.cat-item .image-holder {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.cat-item .image-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Collection Image */
+.collection-item .image-holder {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+.collection-item .image-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Video Image */
+.video-bg {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+
+.video-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Instagram Images */
+.insta-item {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Swiper Navigation */
+.icon-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.icon-arrow:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.icon-arrow-left {
+  left: 20px;
+}
+
+.icon-arrow-right {
+  right: 20px;
+}
+
+/* Swiper Pagination */
+.swiper-pagination {
+  position: relative;
+  margin-top: 20px;
+}
+
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: #8C907E;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #8C907E;
+}
+
+/* Ensure all slides are visible and properly sized */
+.swiper-slide {
+  opacity: 1 !important;
+  visibility: visible !important;
+  flex-shrink: 0;
+}
+
+/* Fix for product items inside slides */
+.swiper-slide .product-item {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner-item .image-holder {
+    height: 350px;
+  }
+  
+  .product-item .image-holder {
+    height: 300px;
+  }
+  
+  .icon-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .icon-arrow-left {
+    left: 10px;
+  }
+  
+  .icon-arrow-right {
+    right: 10px;
+  }
+}
+

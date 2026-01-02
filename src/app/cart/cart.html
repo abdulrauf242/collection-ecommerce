@@ -1,0 +1,107 @@
+<section class="page-header py-5 bg-light">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h1 class="section-title text-uppercase">Shopping Cart</h1>
+        <nav aria-label="breadcrumb" class="d-flex justify-content-center">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/" class="item-anchor">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cart</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cart-content py-5">
+  <div class="container">
+    <div class="row" *ngIf="cartItems.length > 0">
+      <div class="col-md-8">
+        <div class="cart-items">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="text-uppercase">Your Cart</h3>
+            <button class="btn btn-outline-danger btn-sm" (click)="clearCart()">Clear Cart</button>
+          </div>
+
+          <div class="cart-item mb-4 pb-4 border-bottom" *ngFor="let item of cartItems">
+            <div class="row align-items-center">
+              <div class="col-md-2">
+                <img [src]="item.image" [alt]="item.name" class="img-fluid cart-item-image">
+              </div>
+              <div class="col-md-4">
+                <h5 class="element-title text-uppercase mb-2">{{ item.name }}</h5>
+                <p class="text-secondary mb-0">{{ item.category }}</p>
+              </div>
+              <div class="col-md-2">
+                <div class="input-group">
+                  <button class="btn btn-outline-secondary" type="button" (click)="updateQuantity(item.id, item.quantity - 1)">-</button>
+                  <input type="number" class="form-control text-center" [(ngModel)]="item.quantity" 
+                         (change)="updateQuantity(item.id, item.quantity)" min="1" readonly>
+                  <button class="btn btn-outline-secondary" type="button" (click)="updateQuantity(item.id, item.quantity + 1)">+</button>
+                </div>
+              </div>
+              <div class="col-md-2 text-center">
+                <strong>${{ (item.price * item.quantity).toFixed(2) }}</strong>
+                <p class="text-secondary small mb-0">${{ item.price.toFixed(2) }} each</p>
+              </div>
+              <div class="col-md-2 text-end">
+                <button class="btn btn-outline-danger btn-sm" (click)="removeItem(item.id)">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <use xlink:href="#trash"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="cart-summary bg-light p-4">
+          <h4 class="text-uppercase mb-4">Order Summary</h4>
+          
+          <div class="d-flex justify-content-between mb-3">
+            <span>Subtotal:</span>
+            <span>${{ total.toFixed(2) }}</span>
+          </div>
+          
+          <div class="d-flex justify-content-between mb-3">
+            <span>Shipping:</span>
+            <span>Free</span>
+          </div>
+          
+          <div class="d-flex justify-content-between mb-4 pb-3 border-bottom">
+            <span>Tax:</span>
+            <span>${{ (total * 0.1).toFixed(2) }}</span>
+          </div>
+          
+          <div class="d-flex justify-content-between mb-4">
+            <strong>Total:</strong>
+            <strong class="fs-4">${{ (total * 1.1).toFixed(2) }}</strong>
+          </div>
+          
+          <a routerLink="/checkout" class="btn btn-dark btn-lg w-100 text-uppercase mb-3">
+            Proceed to Checkout
+          </a>
+          
+          <a routerLink="/products" class="btn btn-outline-dark w-100 text-uppercase">
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="cartItems.length === 0">
+      <div class="col-12 text-center py-5">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-secondary mb-4">
+          <use xlink:href="#cart"></use>
+        </svg>
+        <h3 class="text-uppercase mb-3">Your cart is empty</h3>
+        <p class="text-secondary mb-4">Looks like you haven't added anything to your cart yet.</p>
+        <a routerLink="/products" class="btn btn-dark text-uppercase">Start Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+

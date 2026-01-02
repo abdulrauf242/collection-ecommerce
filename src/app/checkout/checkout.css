@@ -1,0 +1,36 @@
+.page-header {
+  margin-top: 80px;
+}
+
+.checkout-content {
+  padding: 80px 0;
+}
+
+.order-summary {
+  position: sticky;
+  top: 100px;
+  border-radius: 5px;
+}
+
+.order-item {
+  font-size: 14px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 0;
+}
+
+.form-control:focus {
+  border-color: #111;
+  box-shadow: none;
+}
+
